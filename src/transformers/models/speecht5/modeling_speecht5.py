@@ -2420,6 +2420,8 @@ class SpeechT5ForTextToSpeech(SpeechT5PreTrainedModel):
         return_dict = return_dict if return_dict is not None else self.config.return_dict
 
         if labels is not None:
+            if attention_mask is None and input_ids is not None:
+                attention_mask = torch.ones_like(input_ids)
             if decoder_input_values is None:
                 decoder_input_values, decoder_attention_mask = shift_spectrograms_right(
                     labels, self.config.reduction_factor, decoder_attention_mask
@@ -2765,6 +2767,8 @@ class SpeechT5ForSpeechToSpeech(SpeechT5PreTrainedModel):
         return_dict = return_dict if return_dict is not None else self.config.return_dict
 
         if labels is not None:
+            if attention_mask is None and input_ids is not None:
+                attention_mask = torch.ones_like(input_ids)
             if decoder_input_values is None:
                 decoder_input_values, decoder_attention_mask = shift_spectrograms_right(
                     labels, self.config.reduction_factor, decoder_attention_mask
